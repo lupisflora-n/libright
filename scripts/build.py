@@ -129,6 +129,25 @@ def intro_markup(data):
 
 
 
+def availability_markup(data):
+    settings = data.get('availability', {})
+    if not settings.get('enabled'):
+        return ''
+    if settings.get('mode') != 'preparing':
+        raise ValueError('日程表の実データ表示はまだ未実装です。現在はpreparingのみ使用できます。')
+    icon = '<svg class="availability-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="11" width="34" height="31" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 21h34M16 6v10M32 6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 29h3m10 0h3m-16 7h3m10 0h3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+    return (
+        '<section class="availability-section" id="availability" aria-labelledby="availability-title" data-availability-mode="preparing">'
+        '<div class="wrap availability-grid"><div><span class="section-label">SCHEDULE</span>'
+        '<h2 id="availability-title">' + lines(settings['headline']) + '</h2></div>'
+        '<div class="availability-card"><div class="availability-card-header">' + icon +
+        '<span class="availability-badge">' + esc(settings['badge']) + '</span></div>'
+        '<h3>' + esc(settings['message']) + '</h3><p>' + esc(settings['description']) + '</p>'
+        '<a class="text-link availability-contact" href="#contact">' + esc(settings['contactLabel']) +
+        '<span aria-hidden="true"> ↗</span></a></div></div></section>'
+    )
+
+
 def check_image_policy(data):
     policy = data['cases']['imagePolicy']
     required = {'useOriginalFiles': True, 'allowEditing': False, 'allowCompression': False,
@@ -317,6 +336,7 @@ def render(data, review):
         'MATERIALS_LINE': ''.join(f'<span>{esc(value)}</span>' for value in data['services']['materials']),
         'WORKS_SECTION': works, 'SERVICE_ROWS': service_rows, 'ABOUT_SECTION': about,
         'PRICING_SECTION': pricing, 'PROCESS_SECTION': steps, 'FAQ_SECTION': faq_section,
+        'AVAILABILITY_SECTION': availability_markup(data),
         'PARTNER_SECTION': partner, 'BUSINESS_DETAILS': business_html,
         'INSTAGRAM_URL': esc(web_url(data['contact']['profileUrl'])),
         'MESSAGE_TEMPLATE': esc(data['contact']['suggestedMessage'])

@@ -75,7 +75,10 @@ try:
                 assert '住所' not in structured
                 assert '千葉' in page.title()
                 order = page.locator('main > section').evaluate_all('(sections) => sections.map(section => section.id).filter(Boolean)')
-                assert order == ['works', 'services', 'partner', 'approach', 'area', 'process', 'contact'], order
+                assert order == ['works', 'services', 'partner', 'approach', 'area', 'availability', 'process', 'contact'], order
+                assert page.locator('#availability').get_attribute('data-availability-mode') == 'preparing'
+                assert '準備中' in page.locator('#availability').inner_text()
+                assert page.locator('#availability a').get_attribute('href') == '#contact'
                 assert page.locator('.practice-list li').count() == 3
                 overflow = page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
                 assert not overflow, f'horizontal overflow at {width}px'

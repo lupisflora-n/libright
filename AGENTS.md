@@ -72,3 +72,5 @@
 
 - リポジトリ改名の最新指定：ユーザーが未使用の旧librightを削除し、nkmc-repair-lpをlibrightへ改名。現行repoはlupisflora-n/libright、GitHub ID 1438624039（元NKMCと同一）。今後はこのrepoだけを制作・公開元とする。Git originとpublication設定を更新。ローカル本体は/workspace/nkmc-repair-lpを継続利用するが、GitHubのリポジトリ名はlibright。
 - /workspace/libright-deployは削除された旧別repoの作業コピーであり、現行repoの作業場所ではない。誤push防止のためoriginは削除済み。現行repoの履歴をこの古いコピーで上書きしない。古い「librightを使わない」記録は改名前の別repoについての履歴であり、現在の指示より優先しない。
+
+- 2026-11-18現在：日程表はavailability.mode=preparingで公開LPへ準備中案内のみ追加。Google連携・実日程表示の実装/公開はまだ承認待ち。今回の静的な準備中表示の公開はユーザーが明示依頼。差し替え仕様はdocs/AVAILABILITY.md。作業本体フォルダは環境再開後の/workspace/libright。

@@ -55,7 +55,8 @@
     '.section-heading', '.case-heading', '.case-description', '.photo-note',
     '.service-row', '#partner .partner-grid > *',
     '#approach .section-label', '#approach h2', '.practice-list > li',
-    '#area .area-grid > *', '#process > .section-label', '#process > h2',
+    '#area .area-grid > *', '#availability .availability-grid > *',
+    '#process > .section-label', '#process > h2',
     '.steps > li', '.faq-section .section-label', '.faq-section h2',
     '.faq-item', '#contact .contact-grid > *'
   ].join(',')));

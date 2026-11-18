@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-11-18",
   "brand": {
     "nameJa": "リブライト",
     "nameEn": "LIBRIGHT",
@@ -294,5 +294,14 @@
     "enabled": true,
     "effect": 2,
     "durationMs": 2400
+  },
+  "availability": {
+    "enabled": true,
+    "mode": "preparing",
+    "headline": "日程相談の目安",
+    "badge": "準備中",
+    "message": "日程表はただいま準備中です。",
+    "description": "ご希望の日程は、Instagramからご相談いただけます。",
+    "contactLabel": "希望の日程を相談する"
   }
 }

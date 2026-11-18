@@ -1,6 +1,6 @@
 {
   "baseline": "v0.5",
-  "sourceSha256": "3fb233135e1b196e158b7d6fb75af122db0f4f8d5decb1b54831665e6c3ea5d0",
+  "sourceSha256": "050944b0ccfd78ffab995c9b38583c1ffc409ecaf071278f202062f649d12edc",
   "fields": [
     {
       "section": "A｜冒頭"
@@ -628,6 +628,39 @@
       "label": "事例3・補修後の説明",
       "text": "扉下端補修後",
       "source": "site/content.json:cases.items.2.altAfter"
+    },
+    {
+      "section": "N｜日程相談の目安（準備中）"
+    },
+    {
+      "id": "N01",
+      "label": "見出し",
+      "text": "日程相談の目安",
+      "source": "site/content.json:availability.headline"
+    },
+    {
+      "id": "N02",
+      "label": "状態ラベル",
+      "text": "準備中",
+      "source": "site/content.json:availability.badge"
+    },
+    {
+      "id": "N03",
+      "label": "準備中の案内",
+      "text": "日程表はただいま準備中です。",
+      "source": "site/content.json:availability.message"
+    },
+    {
+      "id": "N04",
+      "label": "説明",
+      "text": "ご希望の日程は、Instagramからご相談いただけます。",
+      "source": "site/content.json:availability.description"
+    },
+    {
+      "id": "N05",
+      "label": "相談リンク",
+      "text": "希望の日程を相談する",
+      "source": "site/content.json:availability.contactLabel"
     }
   ]
 }

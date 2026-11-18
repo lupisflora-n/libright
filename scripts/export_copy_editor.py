@@ -101,6 +101,9 @@ for i in range(len(data['cases']['items'])):
     field(f'事例{i+1}・補修前の説明',f'cases.items.{i}.altBefore')
     field(f'事例{i+1}・補修後の説明',f'cases.items.{i}.altAfter')
 
+section('N','日程相談の目安（準備中）')
+for label,key in [('見出し','headline'),('状態ラベル','badge'),('準備中の案内','message'),('説明','description'),('相談リンク','contactLabel')]:field(label,'availability.'+key)
+
 if not data['copy'].get('showAboutSection', True):
     records = [record for record in records if record.get('id') not in {'E02', 'E03', 'E05', 'E06', 'E07', 'E08'}]
 

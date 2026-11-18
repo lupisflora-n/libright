@@ -209,3 +209,11 @@ SEO専門担当の最終監査は必須修正なし。住所未確定時はOrgan
 - 公開反映完了：commit ed9a9ba / GitHub run 41154629393成功。実URLのHTML、ハッシュ付きCSS/JSがreleaseと一致し、写真6枚のSHAも一致。公開取得内容の390/1440px描画・スクロール表示・写真拡大・コピー・FAQ・Instagram宛先に合格。HTTP 200、JS例外なし。ブラウザ検証は既存のTLS検証済みHTTPS応答を渡す方法を使用。結果はqa/live-report.json。
 
 - 改名後の公開確認完了：commit ef3522c、run 41155775376のbuild/deploy成功。https://lupisflora-n.github.io/libright/ がHTTP 200、HTMLがreleaseと一致、canonical/OG/sitemapが新URLと一致。写真6枚の元SHAおよびCSS/JS一致を確認。本文・演出は不変。結果qa/rename-report.json。
+
+## 日程表「準備中」を公開LPへ追加（2026-11-18）
+
+- ユーザーが公開中LPへの準備中案内を明示依頼。対応地域の下、施工の流れの前に「日程相談の目安」「準備中」と既存相談欄へのリンクを追加。
+- availability.enabled=true/mode=preparingをcontent.jsonで管理。将来の本日程表へ差し替えやすく独立した生成関数・表示枠にした。Google接続や実日程表示は未実装・未設定、後日のOKと準備待ち。
+- 既存の文章編集リストへN01〜N05を追加。元の本文・写真・ロゴは変更なし。新セクションもスクロール表示に対応。
+- 7単体テストと320/390/768/1440pxの既存ブラウザ確認に合格。準備中案内のスマホ表示、相談欄への遷移、Instagram宛先を追加確認。画像の編集・変換はなし。
+- 設計と切り替え方針はdocs/AVAILABILITY.md。新しい作業フォルダは/workspace/libright、Git管理先は引き続きlupisflora-n/libright。

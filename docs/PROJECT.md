@@ -160,3 +160,5 @@ GitHub Pagesの公式条件には商取引を主目的とする利用の制限�
 - Git originをhttps://github.com/lupisflora-n/libright.gitへ更新し、リモートとの一致を確認。publicationとSEOの正規URLはhttps://lupisflora-n.github.io/libright/へ更新。
 - ローカル本体フォルダは従来の/workspace/nkmc-repair-lpを継続利用。古い/workspace/libright-deployは削除済みの別repoのコピーであり誤push防止のためoriginを削除。履歴の上書きは行わない。
 - 本文・写真・演出は変更せず、新名で再ビルド・配信確認する。今後はlibrightを制作/公開元として扱い、古い別repo案と混同しない。
+
+- 2026-11-18：公開LPに日程表の準備中案内と相談リンクを追加する指示を受領。Googleカレンダー連携と実日程公開は後日。仕様はdocs/AVAILABILITY.md。

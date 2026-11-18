@@ -347,6 +347,21 @@ h3 { font-size:17px; font-weight:700; line-height:1.8; margin:0; }
   .review-bar .intro-reduced-note { display:inline; font:inherit; letter-spacing:normal; }
 }
 
+.availability-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; }
+.availability-card { background:var(--paper); border:1px solid var(--line); padding:30px; }
+.availability-card-header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.availability-icon { display:block; width:44px; height:44px; flex-shrink:0; }
+.availability-badge { background:var(--yellow); color:var(--black); font-size:11px; font-weight:700; padding:6px 14px; }
+.availability-card h3 { font-size:19px; }
+.availability-card p { margin:14px 0 20px; color:var(--muted); font-size:13px; line-height:2; }
+.availability-contact { display:inline-flex; align-items:center; min-height:44px; }
+@media (max-width:760px) {
+  .availability-grid { grid-template-columns:1fr; gap:25px; }
+  .availability-card { padding:24px; }
+  .availability-card h3 { font-size:17px; }
+  .availability-card p { font-size:12px; }
+}
+
 /* Animate layout frames only; original construction photos stay untouched. */
 [data-scroll-reveal] {
   opacity:1;
@@ -411,6 +426,7 @@ h3 { font-size:17px; font-weight:700; line-height:1.8; margin:0; }
       <div><span class="section-label">SERVICE AREA</span><h2>千葉県を中心に、<br>関東エリアへ。</h2></div>
       <div class="area-copy"><p>現場の市区町村と、ご希望の日程をお知らせください。対応できるか確認します。</p><div class="materials"><span>木部</span><span>樹脂材</span><span>アルミサッシ</span></div></div>
     </div></section>
+    <section class="availability-section" id="availability" aria-labelledby="availability-title" data-availability-mode="preparing"><div class="wrap availability-grid"><div><span class="section-label">SCHEDULE</span><h2 id="availability-title">日程相談の目安</h2></div><div class="availability-card"><div class="availability-card-header"><svg class="availability-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="11" width="34" height="31" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 21h34M16 6v10M32 6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 29h3m10 0h3m-16 7h3m10 0h3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="availability-badge">準備中</span></div><h3>日程表はただいま準備中です。</h3><p>ご希望の日程は、Instagramからご相談いただけます。</p><a class="text-link availability-contact" href="#contact">希望の日程を相談する<span aria-hidden="true"> ↗</span></a></div></div></section>
 
     <section class="wrap" id="process"><span class="section-label">HOW TO REQUEST</span><h2>ご相談から施工まで。</h2><ol class="steps"><li><h3>写真と日程を送る</h3><p>現場の市区町村、キズの写真・箇所数、ご希望の日程をお知らせください。</p></li><li><h3>内容と見積もりを確認</h3><p>補修内容や現場の条件を確認し、お見積もりをご案内します。</p></li><li><h3>日程を決めて施工</h3><p>内容と日程について合意したうえで、施工へ進みます。</p></li><li><h3>仕上がりを確認</h3><p>補修した箇所の仕上がりをご確認いただきます。</p></li></ol></section>
     <section class="faq-section"><div class="wrap"><span class="section-label">QUESTIONS</span><h2>よくあるご質問。</h2><div class="faq-list"><details class="faq-item"><summary>複数のキズをまとめて相談できますか？</summary><p>はい。引渡し前のまとめ補修をご相談いただけます。キズの写真と箇所数、現場の市区町村、引渡し予定日をお知らせください。</p></details><details class="faq-item"><summary>急ぎの補修も相談できますか？</summary><p>はい。緊急補修もご相談いただけます。ご希望の日時と現場の状況を伺い、対応できるか確認します。</p></details><details class="faq-item"><summary>今後の現場も継続して依頼できますか？</summary><p>継続的なお取引もお待ちしております。今後の現場で補修先をお探しの工務店・建築会社さまも、まずはご相談ください。</p></details><details class="faq-item"><summary>一般の住宅のキズ補修も相談できますか？</summary><p>一般のお客様からの住宅のキズ補修もご相談いただけます。小さな傷、気がかりな点もお聞かせください。お住まいの市区町村、キズの写真、ご希望の日程をお知らせください。</p></details></div></div></section>
@@ -496,7 +512,8 @@ h3 { font-size:17px; font-weight:700; line-height:1.8; margin:0; }
     '.section-heading', '.case-heading', '.case-description', '.photo-note',
     '.service-row', '#partner .partner-grid > *',
     '#approach .section-label', '#approach h2', '.practice-list > li',
-    '#area .area-grid > *', '#process > .section-label', '#process > h2',
+    '#area .area-grid > *', '#availability .availability-grid > *',
+    '#process > .section-label', '#process > h2',
     '.steps > li', '.faq-section .section-label', '.faq-section h2',
     '.faq-item', '#contact .contact-grid > *'
   ].join(',')));

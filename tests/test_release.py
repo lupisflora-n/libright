@@ -18,7 +18,7 @@ class ReleaseContentTests(unittest.TestCase):
         release, assets = build.render(self.data, review=False)
         review, review_assets = build.render(self.data, review=True)
         for section in ['HERO_VISUAL', 'WORKS_SECTION', 'PARTNER_SECTION',
-                        'PRACTICE_SECTION', 'PROCESS_SECTION', 'FAQ_SECTION']:
+                        'PRACTICE_SECTION', 'PROCESS_SECTION', 'FAQ_SECTION', 'AVAILABILITY_SECTION']:
             self.assertTrue(release[section], section)
             self.assertEqual(release[section], review[section], section)
         self.assertEqual(assets, review_assets)
