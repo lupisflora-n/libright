@@ -59,6 +59,14 @@ h1 { font-size:clamp(30px,3.15vw,44px); line-height:1.8; letter-spacing:.025em; 
 .button:hover { background:#363636; }
 .hero-subnote { color:var(--muted); font-size:10px; margin:12px 0 18px; }
 .text-link { font-size:11px; font-weight:600; }
+.hero-schedule-link {
+  display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px 10px;
+  min-height:44px; max-width:100%; margin-bottom:18px; padding:6px 12px;
+  background:var(--yellow); color:var(--black); font-size:13px; font-weight:700;
+  text-decoration:none;
+}
+.hero-schedule-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.hero-schedule-status { font-size:10px; border:1px solid currentColor; padding:0 5px; }
 .hero-emblem { position:relative; background:var(--paper); padding:30px 40px 26px; border-bottom:7px solid var(--yellow); }
 .hero-emblem::before { content:""; position:absolute; width:26px; height:26px; border-left:3px solid var(--black); border-top:3px solid var(--black); top:0; left:0; }
 .emblem-index { font-size:9px; letter-spacing:.16em; color:var(--muted); font-weight:700; }
@@ -416,6 +424,7 @@ h3 { font-size:17px; font-weight:700; line-height:1.8; margin:0; }
   <main id="main">
     <div class="wrap hero">
       <div class="hero-copy">
+        <a class="hero-schedule-link" href="#availability">日程表を見る<span class="hero-schedule-status">準備中</span><span aria-hidden="true">↓</span></a>
 
         <h1>引渡し前のキズ補修から、<br>急な依頼のご相談まで。</h1>
         <p class="hero-description">木部・樹脂材・アルミサッシのキズ補修。<br>千葉県を中心に関東エリアのご依頼・ご相談を承ります。</p>

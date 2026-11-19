@@ -353,6 +353,16 @@ def render(data, review):
     if business.get('publishDetails'):
         business_html = '<div class="business-details">' + '<br>'.join(esc(business[key]) for key in ['publicRepresentativeName', 'publicAddress'] if business.get(key)) + '</div>'
     review_bar = '<div class="review-bar"><span>DESIGN PREVIEW</span> 制作確認版・未公開｜掲載内容は最終確認前です。' + intro_replay + '</div>' if review else ''
+    availability_section = availability_markup(data)
+    availability_link = ''
+    if availability_section:
+        availability = data['availability']
+        availability_link = (
+            '<a class="hero-schedule-link" href="#availability">'
+            + esc(availability['jumpLabel'])
+            + '<span class="hero-schedule-status">' + esc(availability['badge']) + '</span>'
+            + '<span aria-hidden="true">↓</span></a>'
+        )
     values = {
         'INTRO_SCREEN': intro_screen, 'INTRO_BOOT': intro_boot,
         'ROBOTS': 'noindex,nofollow' if review else 'index,follow',
@@ -377,7 +387,7 @@ def render(data, review):
         'MATERIALS_LINE': ''.join(f'<span>{esc(value)}</span>' for value in data['services']['materials']),
         'WORKS_SECTION': works, 'SERVICE_ROWS': service_rows, 'ABOUT_SECTION': about,
         'PRICING_SECTION': pricing, 'PROCESS_SECTION': steps, 'FAQ_SECTION': faq_section,
-        'AVAILABILITY_SECTION': availability_markup(data),
+        'AVAILABILITY_SECTION': availability_section, 'AVAILABILITY_LINK': availability_link,
         'PARTNER_SECTION': partner, 'BUSINESS_DETAILS': business_html,
         'INSTAGRAM_URL': esc(web_url(data['contact']['profileUrl'])),
         'MESSAGE_TEMPLATE': esc(data['contact']['suggestedMessage'])

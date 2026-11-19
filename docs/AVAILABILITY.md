@@ -12,7 +12,7 @@
 
 ## 差し替え場所
 
-文面と表示状態はsite/content.jsonのavailabilityに集約。enabled=true、mode=preparing。scripts/build.pyのavailability_markupが確認版と公開版の両方で同じセクションを生成する。文章編集リストはN01〜N06へ追加。
+文面と表示状態はsite/content.jsonのavailabilityに集約。enabled=true、mode=preparing。scripts/build.pyのavailability_markupが確認版と公開版の両方で同じセクションを生成する。文章編集リストはN01〜N07へ追加。
 
 現在対応するmodeはpreparingだけ。他のmodeへ文字列だけ変えて未実装の機能を公開しない。無効化する場合はenabled=false。
 
@@ -23,3 +23,5 @@
 Googleカレンダー自体を公開する場合は公開用を別に用意し、顧客名・現場名・住所は登録しない。業務用の非公開カレンダーや秘密のiCalアドレスを公開repoへ保存しない。30分ごとの取得案だが厳密な即時反映は保証せず、反映時刻と本人確認時刻は区別する。古い情報や通信失敗時はInstagram相談へ戻し、処理の停止確認・再開手順も引き継ぐ。
 
 この本実装・Google側設定・実データでの公開は、今回の準備中表示とは別工程。日程表の確認用HTMLで検証し、実カレンダー準備後に切り替える。
+
+ページ冒頭の「日程表を見る」は、同ページ内の日程表へ移動するリンク。案内の状態ラベルは日程表と同じ値を使う。

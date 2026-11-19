@@ -1,6 +1,6 @@
 {
   "baseline": "v0.5",
-  "sourceSha256": "29ce6b254098c13272f44481130a5423a9158c8b9a92726fc2c0a75cf3ff1327",
+  "sourceSha256": "c17e2d44414d989f147459dc49bd7ed891e1332f6c758f853d3bc23030024fb0",
   "fields": [
     {
       "section": "A｜冒頭"
@@ -667,6 +667,12 @@
       "label": "日程表の表示例の注記",
       "text": "表示例です。日付と記号はサンプルです。",
       "source": "site/content.json:availability.exampleNote"
+    },
+    {
+      "id": "N07",
+      "label": "ページ冒頭の日程表リンク",
+      "text": "日程表を見る",
+      "source": "site/content.json:availability.jumpLabel"
     }
   ]
 }
