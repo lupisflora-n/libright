@@ -302,6 +302,7 @@
     "badge": "準備中",
     "message": "日程表はただいま準備中です。",
     "description": "ご希望の日程は、Instagramからご相談いただけます。",
-    "contactLabel": "希望の日程を相談する"
+    "contactLabel": "希望の日程を相談する",
+    "exampleNote": "表示例です。日付と記号はサンプルです。"
   }
 }

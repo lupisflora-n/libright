@@ -1,6 +1,6 @@
 {
   "baseline": "v0.5",
-  "sourceSha256": "050944b0ccfd78ffab995c9b38583c1ffc409ecaf071278f202062f649d12edc",
+  "sourceSha256": "29ce6b254098c13272f44481130a5423a9158c8b9a92726fc2c0a75cf3ff1327",
   "fields": [
     {
       "section": "A｜冒頭"
@@ -661,6 +661,12 @@
       "label": "相談リンク",
       "text": "希望の日程を相談する",
       "source": "site/content.json:availability.contactLabel"
+    },
+    {
+      "id": "N06",
+      "label": "日程表の表示例の注記",
+      "text": "表示例です。日付と記号はサンプルです。",
+      "source": "site/content.json:availability.exampleNote"
     }
   ]
 }

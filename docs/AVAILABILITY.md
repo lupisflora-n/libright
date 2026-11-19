@@ -5,14 +5,14 @@
 ## 現在の表示
 
 - 対応地域の下、施工の流れの前に「日程相談の目安」を配置。
-- 「準備中」「日程表はただいま準備中です。」と明示。実際の空き枠や架空の予約状況は表示しない。
+- 「準備中」「日程表はただいま準備中です。」と明示。「表示例です。日付と記号はサンプルです。」の下に2週間分の見本を掲載。1週間ずつ2段にし、〇・△・ーの意味を表の下にまとめる。実日程はGoogleカレンダー接続後に反映する。
 - 「ご希望の日程は、Instagramからご相談いただけます。」と既存の相談欄へのリンクを表示。
 - Googleへの通信、iframe、APIキーやカレンダーIDの登録、定期取得処理は含めない。
 - 施工写真・ブランド素材・既存本文は変更しない。既存のスクロール表示に案内カードを追加する。
 
 ## 差し替え場所
 
-文面と表示状態はsite/content.jsonのavailabilityに集約。enabled=true、mode=preparing。scripts/build.pyのavailability_markupが確認版と公開版の両方で同じセクションを生成する。文章編集リストはN01〜N05へ追加。
+文面と表示状態はsite/content.jsonのavailabilityに集約。enabled=true、mode=preparing。scripts/build.pyのavailability_markupが確認版と公開版の両方で同じセクションを生成する。文章編集リストはN01〜N06へ追加。
 
 現在対応するmodeはpreparingだけ。他のmodeへ文字列だけ変えて未実装の機能を公開しない。無効化する場合はenabled=false。
 

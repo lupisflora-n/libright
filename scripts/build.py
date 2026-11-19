@@ -129,20 +129,61 @@ def intro_markup(data):
 
 
 
+def availability_example(note):
+    """Render the layout sample independently of any calendar connection."""
+    statuses = {
+        'available': ('〇', '相談可'),
+        'adjust': ('△', '要調整'),
+        'unavailable': ('ー', '受付不可'),
+        'unknown': ('未確認', '未確認'),
+    }
+    sample_weeks = [
+        ('available', 'adjust', 'unavailable', 'available', 'unknown', 'adjust', 'unavailable'),
+        ('adjust', 'available', 'available', 'unknown', 'adjust', 'unavailable', 'available'),
+    ]
+    tables = []
+    for week, days in enumerate(sample_weeks):
+        headings = ''.join(
+            f'<th scope="col">{week * 7 + day}日<span>（{weekday}）</span></th>'
+            for day, weekday in enumerate('月火水木金土日', 1)
+        )
+        cells = []
+        for status in days:
+            mark, label = statuses[status]
+            content = (
+                f'<span aria-hidden="true">{mark}</span><span class="availability-sr-only">{label}</span>'
+                if mark != label else mark
+            )
+            cells.append(f'<td class="availability-status availability-{status}">{content}</td>')
+        tables.append(
+            f'<table class="availability-week" aria-label="表示例：{week + 1}週目">'
+            f'<thead><tr>{headings}</tr></thead><tbody><tr>{"".join(cells)}</tr></tbody></table>'
+        )
+    legend = ''.join(
+        f'<li><span class="availability-status availability-{status}" aria-hidden="true">{mark}</span>{label}</li>'
+        for status, (mark, label) in statuses.items() if mark != label
+    )
+    return (
+        '<div class="availability-example"><p class="availability-example-note">' + esc(note) + '</p>'
+        + ''.join(tables) + '<ul class="availability-legend" aria-label="記号の意味">' + legend + '</ul></div>'
+    )
+
+
 def availability_markup(data):
     settings = data.get('availability', {})
     if not settings.get('enabled'):
         return ''
     if settings.get('mode') != 'preparing':
         raise ValueError('日程表の実データ表示はまだ未実装です。現在はpreparingのみ使用できます。')
-    icon = '<svg class="availability-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="11" width="34" height="31" rx="3" stroke="currentColor" stroke-width="2"/><path d="M7 21h34M16 6v10M32 6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 29h3m10 0h3m-16 7h3m10 0h3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
     return (
         '<section class="availability-section" id="availability" aria-labelledby="availability-title" data-availability-mode="preparing">'
         '<div class="wrap availability-grid"><div><span class="section-label">SCHEDULE</span>'
         '<h2 id="availability-title">' + lines(settings['headline']) + '</h2></div>'
-        '<div class="availability-card"><div class="availability-card-header">' + icon +
+        '<div class="availability-card"><div class="availability-card-header">'
+        '<h3>' + esc(settings['message']) + '</h3>'
         '<span class="availability-badge">' + esc(settings['badge']) + '</span></div>'
-        '<h3>' + esc(settings['message']) + '</h3><p>' + esc(settings['description']) + '</p>'
+        + availability_example(settings['exampleNote']) +
+        '<p>' + esc(settings['description']) + '</p>'
         '<a class="text-link availability-contact" href="#contact">' + esc(settings['contactLabel']) +
         '<span aria-hidden="true"> ↗</span></a></div></div></section>'
     )
