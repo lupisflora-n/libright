@@ -66,8 +66,17 @@ def seo_head(data, review):
             f'<meta name="twitter:title" content="{esc(seo["title"])}">',
             f'<meta name="twitter:description" content="{esc(seo["description"])}">']
     if url:
+        tags.append('<meta name="google-site-verification" content="pT6EzvmS0XQPIoaQ-zEwZ0L2uDqBoj3BR8R9VrkNSls">')
         business.update({'url': url, '@id': url + '#business',
                          'logo': urljoin(url, data['brand']['assets']['horizontal'])})
+        # Social previews and structured data use only published, approved work.
+        photos = [case for case in data['cases']['items']
+                  if data['cases']['publish'] and ready(case)]
+        if photos:
+            business['image'] = [urljoin(url, case['after']) for case in photos]
+            tags += [f'<meta property="og:image" content="{esc(business["image"][0])}">',
+                     f'<meta property="og:image:alt" content="{esc(photos[0]["altAfter"])}">',
+                     f'<meta name="twitter:image" content="{esc(business["image"][0])}">']
         tags += [f'<link rel="canonical" href="{esc(url)}">', f'<meta property="og:url" content="{esc(url)}">']
     payload = json.dumps(business, ensure_ascii=False).replace('<', chr(92) + 'u003c')
     tags.append('<script type="application/ld+json">' + payload + '</script>')

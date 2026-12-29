@@ -28,6 +28,8 @@ class SeoPublicationTests(unittest.TestCase):
         self.data['publication']['siteUrl'] = 'https://example.test/libright/'
         head = build.seo_head(self.data, review=True)
         self.assertNotIn('https://example.test', head)
+        self.assertNotIn('google-site-verification', head)
+        self.assertEqual(build.seo_head(self.data, review=False).count('google-site-verification'), 1)
 
     def test_metadata_and_sitemap_share_exact_subdirectory_url(self):
         self.data['publication']['siteUrl'] = 'https://example.test/libright'
@@ -45,6 +47,20 @@ class SeoPublicationTests(unittest.TestCase):
             loc = ET.parse(out / 'sitemap.xml').find('.//{*}loc').text
             self.assertEqual(loc, structured['url'])
             self.assertIn('Sitemap: https://example.test/libright/sitemap.xml', (out / 'robots.txt').read_text())
+
+    def test_share_images_require_publication_and_approval(self):
+        self.data['publication']['siteUrl'] = 'https://example.test/libright/'
+        cases = self.data['cases']
+        first = cases['items'][0]
+        head = build.seo_head(self.data, review=False)
+        self.assertIn('property="og:image" content="https://example.test/libright/' + first['after'], head)
+        self.assertIn(first['altAfter'], head)
+        self.assertNotIn(first['before'], head)
+        self.assertNotIn('og:image', build.seo_head(self.data, review=True))
+        first['publicationCleared'] = False
+        self.assertNotIn(first['after'], build.seo_head(self.data, review=False))
+        cases['publish'] = False
+        self.assertNotIn('og:image', build.seo_head(self.data, review=False))
 
     def test_json_ld_preserves_text_without_breaking_script(self):
         self.data['seo']['description'] = '補修 </script> の説明'
