@@ -7,3 +7,10 @@ qa/*.json
 /docs/BRAND_CONTEXT_PRIVATE.md
 
 /design/release-preview.html
+
+# 秘密情報（Gitの共通ルールで追加）
+.env
+.env.*
+*.pem
+*.key
+!.env.example
